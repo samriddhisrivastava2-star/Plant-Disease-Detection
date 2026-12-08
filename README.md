@@ -145,29 +145,6 @@ test set that was not used for training or model selection.
 - Add more plant species and disease classes.
 - Add treatment guidance only from verified agricultural sources and show uncertainty.
 
-## 11. Viva preparation
 
-**Q1. What is deep learning?**  
-Deep learning is a branch of machine learning that uses multi-layer neural networks
-to learn patterns from data.
-
-**Q2. What is CNN?**  
-A Convolutional Neural Network is a neural network commonly used to learn spatial
-features from images.
-
-**Q3. Why use MobileNetV2?**  
-It is a lightweight CNN architecture designed to provide efficient image feature
-extraction, making it suitable for transfer learning.
-
-**Q4. What is transfer learning?**  
-Transfer learning reuses knowledge from a model trained on a large dataset and
-adapts it to a new task.
-
-**Q5. What does softmax do?**  
-Softmax converts output scores into class probabilities that sum to one.
-
-**Q6. Why split data into training and validation sets?**  
-Training data is used to learn model parameters; validation data helps monitor
-performance on unseen examples during development.
 
 
