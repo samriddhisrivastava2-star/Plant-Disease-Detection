@@ -1,144 +1,116 @@
-🌿 Plant Disease Detection System
+# 🌿 Plant Disease Detection
 
-Deep Learning-Based Plant Disease Classification Using MobileNetV2
+A deep-learning project that classifies plant-leaf images into 38 categories using **MobileNetV2 transfer learning** and provides predictions through a **Streamlit** web app.
 
-📌 Project Overview
+## Features
 
-The Plant Disease Detection System is a deep learning-based application designed to identify plant diseases from leaf images.
+- Upload JPG, JPEG, or PNG leaf images.
+- Predict one of 38 plant/disease categories.
+- Display the model confidence and top three predictions.
+- Use a pre-trained MobileNetV2 feature extractor.
 
-The system uses a pre-trained MobileNetV2 Convolutional Neural Network (CNN) with Transfer Learning to classify uploaded plant leaf images into their corresponding disease categories.
+## Project structure
 
-A user-friendly web interface is developed using Streamlit, allowing users to upload an image of a plant leaf and receive the predicted disease category along with its confidence score.
-
-This project aims to demonstrate how Artificial Intelligence and Deep Learning can be applied to agricultural applications.
-
-🎯 Objectives
-
-- Develop a deep learning model for plant disease classification.
-- Apply Transfer Learning using MobileNetV2.
-- Process and classify plant leaf images.
-- Display prediction results with confidence scores.
-- Develop an interactive web application using Streamlit.
-- Explore the application of AI in smart agriculture.
-
-🛠️ Technologies Used
-
-Technology| Purpose
-Python| Programming Language
-TensorFlow| Deep Learning Framework
-Keras| Model Development
-MobileNetV2| Pre-trained CNN Architecture
-NumPy| Numerical Operations
-Pillow (PIL)| Image Processing
-Streamlit| Web Application Development
-
-🧠 Model Architecture
-
-The project uses MobileNetV2, a lightweight Convolutional Neural Network architecture.
-
-Transfer Learning is used to leverage pre-trained ImageNet weights.
-
-The base model is initially frozen, and additional classification layers are used to predict plant disease categories.
-
-Model Workflow
-
-1. Input plant leaf image.
-2. Image resizing to 160 × 160 pixels.
-3. Image preprocessing using MobileNetV2 preprocessing.
-4. Feature extraction using MobileNetV2.
-5. Disease classification.
-6. Prediction confidence calculation.
-7. Display of the top three predictions.
-
-✨ Key Features
-
-- Image Upload: Upload plant leaf images in JPG, JPEG, and PNG formats.
-- Disease Classification: Predict the disease category from the uploaded image.
-- Confidence Score: Display the model's confidence in its prediction.
-- Top 3 Predictions: Show the three most probable disease categories.
-- Interactive Interface: Simple and user-friendly Streamlit application.
-- Deep Learning Integration: Uses a MobileNetV2-based trained model.
-
-📂 Project Structure
-
+```text
 Plant-Disease-Detection/
-│
 ├── app.py
 ├── train.py
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
-│
-└── model/
-    ├── plant_disease_model.keras
-    └── class_names.json
+├── model/
+│   ├── plant_disease_model.keras
+│   └── class_names.json
+└── dataset/                     # Not included; add locally to retrain
+    ├── Apple___healthy/
+    ├── Apple___Black_rot/
+    └── ...
+```
 
-⚙️ Installation and Setup
+## Requirements
 
-Follow these steps to run the project locally.
+- Python 3.10 or 3.11 recommended
+- pip
+- Internet connection during first-time dependency installation and, if retraining, to download MobileNetV2 ImageNet weights
 
-1. Clone the Repository
+## Run the application
 
-git clone https://github.com/your-username/Plant-Disease-Detection.git
+### 1. Clone the repository
 
-2. Navigate to the Project Directory
-
+```bash
+git clone https://github.com/samriddhisrivastava2-star/Plant-Disease-Detection.git
 cd Plant-Disease-Detection
+```
 
-3. Create a Virtual Environment (Optional)
+### 2. Create and activate a virtual environment
 
-python -m venv venv
+**macOS / Linux**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
 
-Activate it on Windows:
+**Windows**
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+```
 
-venv\Scripts\activate
+### 3. Install dependencies
 
-4. Install Required Dependencies
-
+```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
+```
 
-5. Run the Application
+### 4. Start Streamlit
 
+```bash
 streamlit run app.py
+```
 
-The application will open in your browser at:
+Open the local URL printed in the terminal (usually `http://localhost:8501`).
 
-http://localhost:8501
+## Retrain the model (optional)
 
-📊 Application Workflow
+The trained model is already included in `model/`, so you do not need the dataset to run the web app.
 
-       Plant Leaf Image
-               |
-               ▼
-         Image Upload
-               |
-               ▼
-        Image Preprocessing
-               |
-               ▼
-          MobileNetV2
-               |
-               ▼
-       Disease Classification
-               |
-               ▼
-       Prediction Probabilities
-               |
-               ▼
-       Display Prediction Results
+To train again, place your dataset inside `dataset/`, with one folder per class:
 
-🔮 Future Scope
+```text
+dataset/
+├── Apple___healthy/
+│   ├── image_001.jpg
+│   └── image_002.jpg
+├── Apple___Black_rot/
+│   ├── image_001.jpg
+│   └── image_002.jpg
+└── ...
+```
 
-- Expand the system to support additional plant species and disease categories.
-- Improve classification performance through further model optimization.
-- Develop a mobile-friendly application.
-- Integrate additional agricultural information and disease management guidance.
-- Deploy the application on a cloud platform for wider accessibility.
+Then run:
 
+```bash
+python train.py
+```
 
+The script creates an 80/20 training/validation split and saves the updated model and class labels in `model/`.
 
----
+## Model details
 
+- Architecture: MobileNetV2 (`include_top=False`)
+- Transfer learning weights: ImageNet
+- Input image size: 160 × 160 RGB
+- Output: softmax probabilities over the class folders
+- Training split: 80% training / 20% validation
 
+## Important note
 
+This is an educational image-classification prototype. Predictions may be incorrect and should not replace advice from a qualified agricultural expert. Model confidence is not a guarantee of correctness.
 
+## Project information
+
+- Project: Plant Disease Detection
+- University: Gautam Buddha University
+- Course: B.Tech – Computer Science and Engineering (Artificial Intelligence)
+- Academic session: 2026–2027
