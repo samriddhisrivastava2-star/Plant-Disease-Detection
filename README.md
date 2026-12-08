@@ -96,21 +96,3 @@ python train.py
 
 The script creates an 80/20 training/validation split and saves the updated model and class labels in `model/`.
 
-## Model details
-
-- Architecture: MobileNetV2 (`include_top=False`)
-- Transfer learning weights: ImageNet
-- Input image size: 160 × 160 RGB
-- Output: softmax probabilities over the class folders
-- Training split: 80% training / 20% validation
-
-## Important note
-
-This is an educational image-classification prototype. Predictions may be incorrect and should not replace advice from a qualified agricultural expert. Model confidence is not a guarantee of correctness.
-
-## Project information
-
-- Project: Plant Disease Detection
-- University: Gautam Buddha University
-- Course: B.Tech – Computer Science and Engineering (Artificial Intelligence)
-- Academic session: 2026–2027
